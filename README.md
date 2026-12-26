@@ -19,8 +19,10 @@ MAKEFUN_OUTPUT_DIR=/output python3 -P -s main.py
 ```
 
 `main.py` (standard library only) validates that the bundled `entry.png`
-is a 1024×1024 PNG via its header and copies it to
-`$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`).
+is a 1024×1024 PNG via its header (specific errors for a truncated file,
+bad signature, malformed IHDR, or an oversized/empty file), copies it to
+`$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`), and verifies the
+copy is complete and still parses as 1024×1024 before reporting success.
 
 ## Test
 
